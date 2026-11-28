@@ -54,7 +54,7 @@ if vim.g.ndx == 1 then
   -- 列表中第一个已安装的字体作为主字体，后续字体用于补齐缺失字形。:h12 用于指定字号。Lua 写法如下：
   vim.opt.guifont = { "Sarasa Term J NF", "Maple Mono NF CN", "Consolas", ":h11" }
 elseif vim.g.is_mac then
-  vim.o.guifont = "UDEV Gothic NF,Monaco,Menlo:h12"
+  vim.o.guifont = "UDEV Gothic NF,Monaco,Menlo:h14"
 elseif vim.g.nvy == 1 then -- for nvy gui client
   vim.o.guifont = "UDEV Gothic 35NFLG:h10:Consolas"
 else
