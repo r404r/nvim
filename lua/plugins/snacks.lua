@@ -1,37 +1,49 @@
 -- Only the snacks.nvim settings that differ from LazyVim.
 -- LazyVim already enables bigfile, dashboard, notifier, quickfile, statuscolumn and words, and maps most
 -- Snacks features in `lazyvim/config/keymaps.lua` (toggles, git, terminal, buffers). Check there before adding keys.
+local dashboard_width = 40
+local dashboard_rule = { "~  " .. string.rep("-", dashboard_width - 3), hl = "RetroDashboardRule" }
+
 return {
   "folke/snacks.nvim",
   ---@type snacks.Config
   opts = {
     dashboard = {
-      width = 40,
-      preset = {
-        header = [[
-.----------------------------.
-| .------------------------. |
-| |                        | |
-| |      N E O V I M       | |
-| |                        | |
-| |  :_                    | |
-| '------------------------' |
-'------------------------o---'
-___|    |___
-'------------']],
-      },
+      width = dashboard_width,
       formats = {
-        header = { "%s", align = "center", hl = "DiagnosticWarn" },
-        icon = { ">", hl = "DiagnosticWarn" },
-        key = { "[%s]", hl = "DiagnosticWarn" },
+        icon = function(item)
+          return {
+            { "~  > ", hl = "RetroDashboardRule" },
+            { item.key and ("[%s]"):format(item.key) or "", hl = "RetroDashboardKey" },
+          }
+        end,
+        key = { "" }, -- The key is shown before the description.
+        desc = { "%s", hl = "RetroDashboardText" },
       },
       sections = {
-        { section = "header" },
+        { text = dashboard_rule },
+        { text = { { "~  ", hl = "RetroDashboardRule" }, { "N E O V I M", hl = "RetroDashboardTitle" } } },
+        { text = dashboard_rule, padding = 1 },
         { section = "keys", padding = 1 },
-        { section = "startup", icon = "[*] " },
+        { text = dashboard_rule },
+        { text = { { "   :", hl = "RetroDashboardText" }, { "_", hl = "RetroDashboardTitle" } }, padding = 1 },
+        { section = "startup", icon = "" },
       },
     },
     styles = {
+      dashboard = {
+        wo = {
+          cursorline = true,
+          cursorlineopt = "line",
+          winhighlight = table.concat({
+            "Normal:RetroDashboardScreen",
+            "NormalFloat:RetroDashboardScreen",
+            "CursorLine:RetroDashboardSelected",
+            "SnacksDashboardFooter:RetroDashboardRule",
+            "SnacksDashboardSpecial:RetroDashboardText",
+          }, ","),
+        },
+      },
       notification = {
         wo = { wrap = true }, -- Wrap notifications
       },
@@ -73,6 +85,20 @@ ___|    |___
     },
   },
   init = function()
+    vim.api.nvim_create_autocmd("User", {
+      pattern = "SnacksDashboardUpdatePre",
+      once = true,
+      callback = function()
+        Snacks.util.set_hl({
+          Screen = { fg = "#ffd18d", bg = "#21150c" },
+          Title = { fg = "#ffd18d", bold = true },
+          Text = { fg = "#ffd18d" },
+          Key = { fg = "#ffe4b7", bold = true },
+          Rule = { fg = "#b98a56" },
+          Selected = { bg = "#654322" },
+        }, { prefix = "RetroDashboard" })
+      end,
+    })
     vim.api.nvim_create_autocmd("User", {
       pattern = "VeryLazy",
       callback = function()
