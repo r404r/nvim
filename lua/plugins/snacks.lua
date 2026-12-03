@@ -5,6 +5,32 @@ return {
   "folke/snacks.nvim",
   ---@type snacks.Config
   opts = {
+    dashboard = {
+      width = 40,
+      preset = {
+        header = [[
+.----------------------------.
+| .------------------------. |
+| |                        | |
+| |      N E O V I M       | |
+| |                        | |
+| |  :_                    | |
+| '------------------------' |
+'------------------------o---'
+___|    |___
+'------------']],
+      },
+      formats = {
+        header = { "%s", align = "center", hl = "DiagnosticWarn" },
+        icon = { ">", hl = "DiagnosticWarn" },
+        key = { "[%s]", hl = "DiagnosticWarn" },
+      },
+      sections = {
+        { section = "header" },
+        { section = "keys", padding = 1 },
+        { section = "startup", icon = "[*] " },
+      },
+    },
     styles = {
       notification = {
         wo = { wrap = true }, -- Wrap notifications
